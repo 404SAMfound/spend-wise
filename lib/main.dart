@@ -20,10 +20,13 @@ class SpendWiseApp extends StatelessWidget {         //iska apna changing data/s
       title: 'SpendWisely',
       debugShowCheckedModeBanner: false,                                        //Top-right ka red “DEBUG” banner hata deta hai.
       theme: ThemeData(                                                         //App ka overall theme set kar rahe ho.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.purple),            //App ka main color purple set ho raha hai.
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueGrey),            //App ka main color purple set ho raha hai.
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFFFD1F2),
-        appBarTheme: const AppBarTheme(centerTitle: false),                     //AppBar ka title center me nahi, left side me rahega.
+        scaffoldBackgroundColor: const Color(0xFFCADFED),
+        appBarTheme: const AppBarTheme(centerTitle: false,
+            backgroundColor: Color(0xFF253546),
+            foregroundColor: Color(0xFFCADFED),
+      ),                     //AppBar ka title center me nahi, left side me rahega.
       ),
       home: const SpendWiseHome(),
     );
@@ -171,7 +174,13 @@ await SharedPreferences.getInstance();  //xwxit- xsync n ts both work together. 
       onTap: () => FocusScope.of(context).unfocus(),  //Jab user screen pe kahin tap karega, keyboard hide ho jayega.
       child: Scaffold(                        //Screen ka basic structure. Isme appBar, body, bottomNavigationBar hota hai.
         appBar: AppBar(
-          title: Text(titles[_selectedTab]),
+          title: Text(titles[_selectedTab],
+            style: const TextStyle(
+              color: Color(0xFFEAE6FF),
+              fontWeight: FontWeight.w300,
+              fontSize: 24,
+            ),
+          ),
           actions: [
             IconButton(
                 onPressed: _openDashboard,
@@ -183,7 +192,7 @@ await SharedPreferences.getInstance();  //xwxit- xsync n ts both work together. 
         body: Container(
           decoration: const BoxDecoration(
             image: DecorationImage(
-              image: AssetImage('assets/bg.jpg'),
+              image: AssetImage('assets/bg.jpeg'),
               fit: BoxFit.cover,
             ),
           ),
@@ -209,10 +218,12 @@ await SharedPreferences.getInstance();  //xwxit- xsync n ts both work together. 
           },
           items: const <BottomNavigationBarItem>[
             BottomNavigationBarItem(
+              backgroundColor: const Color(0xFFCADFED),
               icon: Icon(Icons.account_balance_wallet_outlined),
               label: 'Expenses',
             ),
             BottomNavigationBarItem(
+              backgroundColor: const Color(0xFFCADFED),
               icon: Icon(Icons.checklist_outlined),
               label: 'Todo',
             ),

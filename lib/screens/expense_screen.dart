@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:app_dev/models/expense.dart';
 import 'package:intl/intl.dart';
@@ -109,7 +110,7 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
       children: [
         // ── ADD EXPENSE FORM ──────────────────────────────────────
         Card(
-          color: const Color(0xFFFCF4EE),
+          color: const Color(0xFFCADFED),
           elevation: 6,
           margin: const EdgeInsets.all(12),
           child: Padding(
@@ -192,7 +193,7 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
                   width: double.infinity,
                   child: FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF442704),
+                      backgroundColor: const Color(0xFF253546),
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
@@ -217,14 +218,24 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
                 children: [
                   Text(
                     _filterDate == null ? 'Total spent' : 'Spent on this day',
-                    style: Theme.of(context).textTheme.bodySmall,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w300,
+                    ),
                   ),
                   Text(
                     '\₹${total.toStringAsFixed(2)}',
-                    style: Theme.of(context).textTheme.titleLarge,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w300,
+                    ),
                   ),
-                ],
+                  ],
+
               ),
+
               const Spacer(),
               if (_filterDate != null)
                 TextButton(
